@@ -361,6 +361,25 @@ ICAO 계열이라 한국·일본·유럽·영국·호주가 같은 규격이고 
 
 </details>
 
+## 4-W. 16KB 기기 경고 — ⏳ ML Kit 업데이트 대기 (2026-12-05 결정)
+
+콘솔 경고(11/18): *일부 라이브러리가 이전 Android NDK 로 컴파일되어 16KB 기기에서 비정상 종료 가능.*
+원인은 **ML Kit 미리 빌드 바이너리 2개**(`libface_detector_v2_jni.so` · `libxeno_native.so`, NDK r27).
+64비트는 이미 16KB 정렬, 크래시 기록 없음, **두 ML Kit 모두 최신이라 우리가 올릴 버전이 없다**.
+자세한 검사 결과: `docs/funnel-2026-12-05.md` §5-2.
+
+**결정: 구글이 새 버전을 낼 때까지 기다린다.** (얼굴 검출 Play 서비스판 교체는 피크 직전
+핵심 흐름을 건드리는 위험이 더 커서 보류.)
+
+- [ ] **매월 점검 시 새 버전 확인** — 아래 두 줄의 마지막 version 이 바뀌었으면 올린다:
+  ```
+  curl -s https://dl.google.com/android/maven2/com/google/mlkit/face-detection/maven-metadata.xml | grep -o "<version>[^<]*" | tail -1
+  curl -s https://dl.google.com/android/maven2/com/google/mlkit/segmentation-selfie/maven-metadata.xml | grep -o "<version>[^<]*" | tail -1
+  ```
+  현재(2026-12-05): face-detection **16.1.7**, segmentation-selfie **16.0.0-beta6**.
+  올린 뒤엔 `docs/funnel-2026-12-05.md` 의 검사 스크립트 방식으로 `.so` NDK 버전을 다시 읽어 확인.
+- [ ] Android vitals 에서 16KB 기기 크래시가 잡히면 → 얼굴 검출 Play 서비스판 교체 재검토.
+
 ## 4-V. 데이터 보안 신고 점검 — 별개 사안, 급하지 않음
 
 2026-09-20 콘솔 확인: 데이터 보안 첫 질문이 `아니요`(수집 안 함)로 돼 있고 스토어에도
