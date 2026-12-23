@@ -34,7 +34,9 @@ android {
     }
     buildTypes {
         release {
-            minifyEnabled false
+            // R8 축소·이름 난독화 (Play 품질 기준, BACKLOG 4-Z). 기본 파일이 -optimize 판이 아닌 것은 의도적이다:
+            // 결제·ML Kit 위험을 줄이려고 코드 최적화(인라인 등)는 켜지 않는다. 자바·의존성 변경 시 내부 테스트 필수.
+            minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             // 네이티브 크래시/ANR 심볼리케이션용 디버그 심볼을 AAB에 포함 → Play가 자동 수집
             ndk {
